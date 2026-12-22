@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURALIS — Raqamli Studiya</title>
+
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#06060b',
+            violetGlow: '#7c3aed',
+            cyanGlow: '#06b6d4',
+            indigoDeep: '#312e81',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Alohida CSS fayli -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased selection:bg-violet-600/40 selection:text-white">
+
+  <!-- Animatsiyali Aurora Mesh fon -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- 1) NAVIGATSIYA PANELI (HEADER) -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div class="glass-card rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+        <!-- Maxsus SVG Aurora Wave Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-10 h-10 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-10 h-10 drop-shadow-[0_0_12px_rgba(6,182,212,0.6)] transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="auralisGrad1" x1="0" y1="32" x2="64" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#06b6d4"/>
+                  <stop offset="50%" stop-color="#6366f1"/>
+                  <stop offset="100%" stop-color="#a855f7"/>
+                </linearGradient>
+                <linearGradient id="auralisGrad2" x1="64" y1="16" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.7"/>
+                </linearGradient>
+              </defs>
+              <path d="M6 34C14 14 24 10 32 32C40 54 50 50 58 28" stroke="url(#auralisGrad1)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M6 28C16 48 26 46 32 28C38 10 48 14 58 34" stroke="url(#auralisGrad2)" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="32" cy="30" r="3.5" fill="#e0f2fe"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-bold text-lg tracking-wider text-white block">AURALIS</span>
+            <span class="text-[10px] tracking-[0.22em] text-cyan-300/80 uppercase block">Raqamli Studiya</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menyu -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#ishlar" class="hover:text-white transition-colors">Ishlar</a>
+          <a href="#xizmatlar" class="hover:text-white transition-colors">Xizmatlar</a>
+          <a href="#studiya" class="hover:text-white transition-colors">Studiya</a>
+          <a href="#lab" class="hover:text-white transition-colors">Lab</a>
+          <a href="#aloqa" class="hover:text-white transition-colors">Aloqa</a>
+        </nav>
+
+        <!-- O'ng tugma va mobil menyu -->
+        <div class="flex items-center gap-3">
+          <button onclick="openProjectModal()" class="btn-glow hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-full cursor-pointer">
+            Loyihani boshlash <span aria-hidden="true">→</span>
+          </button>
+          <button id="mobileMenuBtn" aria-label="Menyuni ochish" class="md:hidden p-2.5 rounded-xl border border-white/10 text-slate-200 hover:bg-white/5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobil menyu dropdown -->
+      <div id="mobileMenu" class="hidden md:hidden mt-2 glass-card rounded-2xl p-4 flex flex-col gap-3 text-sm font-medium text-slate-200">
+        <a href="#ishlar" class="px-3 py-2 rounded-xl hover:bg-white/5 mobile-link">Ishlar</a>
+        <a href="#xizmatlar" class="px-3 py-2 rounded-xl hover:bg-white/5 mobile-link">Xizmatlar</a>
+        <a href="#studiya" class="px-3 py-2 rounded-xl hover:bg-white/5 mobile-link">Studiya</a>
+        <a href="#lab" class="px-3 py-2 rounded-xl hover:bg-white/5 mobile-link">Lab</a>
+        <a href="#aloqa" class="px-3 py-2 rounded-xl hover:bg-white/5 mobile-link">Aloqa</a>
+        <button onclick="openProjectModal()" class="btn-glow mt-1 w-full py-3 rounded-xl text-white font-semibold">
+          Loyihani boshlash →
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2) ASOSIY QISM (HERO SECTION) -->
+    <section class="relative pt-32 pb-16 sm:pt-40 sm:pb-24 lg:pt-44 lg:pb-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-violet-500/30 text-xs sm:text-sm font-medium text-violet-200 mb-6">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              Mukofotga sazovor raqamli arxitektura
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white mb-6">
+              <span class="gradient-text">Raqamli tajriba</span> kelajagini shakllantiramiz
+            </h1>
+
+            <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+              Biz ilg‘or global brendlar uchun ta’sirchan raqamli mahsulotlar, yuqori sifatli 3D muhitlar va zamonaviy brend ekotizimlarini yaratamiz.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="#ishlar" class="btn-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white">
+                Ishlarimizni ko‘rish
+              </a>
+              <button onclick="openReelModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full glass-card text-sm sm:text-base font-semibold text-white hover:bg-white/10 cursor-pointer">
+                <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
+                  <svg class="w-3 h-3 text-cyan-300 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </span>
+                Videoni ko‘rish
+              </button>
+            </div>
+          </div>
+
+          <!-- O'ng ustun: Interaktiv 3D Canvas haykalcha -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative w-full h-[360px] sm:h-[440px] lg:h-[500px] flex items-center justify-center">
+              <canvas id="heroCanvas" class="w-full h-full rounded-3xl"></canvas>
+
+              <button onclick="openProjectDetail('nexus')" class="float-slow absolute top-6 right-2 sm:top-8 sm:right-6 glass-card rounded-2xl p-3.5 sm:p-4 text-left max-w-[210px] sm:max-w-[240px] cursor-pointer hover:scale-105 group">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-cyan-300 font-semibold mb-1">Tanlangan ish:</p>
+                <p class="font-display font-bold text-white text-sm sm:text-base">Nexus OS</p>
+                <div class="relative mt-2.5 h-20 sm:h-24 rounded-xl border border-white/15 overflow-hidden bg-slate-900">
+                  <img
+                    src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f101c/06b6d4?text=Nexus+OS';"
+                    alt="Nexus OS"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-violet-950/20 to-transparent"></div>
+                </div>
+              </button>
+
+              <div class="float-delay absolute bottom-6 left-2 sm:bottom-8 sm:left-6 glass-card rounded-2xl px-4 py-3 flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center text-xs font-bold text-white">✦</div>
+                <div>
+                  <p class="font-display font-semibold text-xs sm:text-sm text-white">Auralis Studio</p>
+                  <p class="text-[11px] text-slate-400">© 2026</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3) STATISTIKA -->
+        <div class="mt-14 sm:mt-20 glass-card rounded-3xl p-6 sm:p-8">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 divide-y sm:divide-y-0 sm:divide-x divide-white/10 text-center">
+            <div class="pt-2 sm:pt-0">
+              <div class="font-display text-3xl sm:text-4xl font-bold gradient-text"><span class="counter" data-target="120">0</span>+</div>
+              <p class="mt-1.5 text-sm text-slate-300">Raqamli mukofotlar</p>
+            </div>
+            <div class="pt-6 sm:pt-0">
+              <div class="font-display text-3xl sm:text-4xl font-bold gradient-text"><span class="counter" data-target="240">0</span>M+</div>
+              <p class="mt-1.5 text-sm text-slate-300">Qamrov</p>
+            </div>
+            <div class="pt-6 sm:pt-0">
+              <div class="font-display text-3xl sm:text-4xl font-bold gradient-text"><span class="counter" data-target="14">0</span>+</div>
+              <p class="mt-1.5 text-sm text-slate-300">Yillik tajriba</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) ISHLAR (PORTFOLIO) -->
+    <section id="ishlar" class="py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300 mb-2">Portfolio</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Tanlangan ishlarimiz</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterProjects('all', this)" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/10 text-slate-300 transition-all cursor-pointer">Barchasi</button>
+            <button onclick="filterProjects('Veb-sayt', this)" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/10 text-slate-300 transition-all cursor-pointer">Veb-sayt</button>
+            <button onclick="filterProjects('3D Dizayn', this)" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/10 text-slate-300 transition-all cursor-pointer">3D Dizayn</button>
+            <button onclick="filterProjects('Brending', this)" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/10 text-slate-300 transition-all cursor-pointer">Brending</button>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <article data-category="Veb-sayt" onclick="openProjectDetail('nexus')" class="project-card glass-card rounded-3xl overflow-hidden cursor-pointer group">
+            <div class="relative h-60 sm:h-72 bg-slate-950 p-6 flex items-end overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1200x800/0f101c/06b6d4?text=Nexus+OS';" alt="Nexus OS" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/30 to-violet-950/20"></div>
+              <span class="relative z-10 px-3 py-1 rounded-full text-xs font-medium bg-black/50 border border-white/15 text-cyan-200 backdrop-blur-md">Veb-sayt</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">Nexus OS</h3>
+                <span class="text-slate-400 group-hover:text-white group-hover:translate-x-1 transition-all">→</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-300">Yangi avlod bulutli operatsion tizimi uchun interaktiv veb-platforma va 3D interfeys.</p>
+            </div>
+          </article>
+
+          <article data-category="Brending" onclick="openProjectDetail('nova')" class="project-card glass-card rounded-3xl overflow-hidden cursor-pointer group">
+            <div class="relative h-60 sm:h-72 bg-slate-950 p-6 flex items-end overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1200x800/0f101c/8b5cf6?text=Nova+Pay';" alt="Nova Pay" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/30 to-cyan-950/20"></div>
+              <span class="relative z-10 px-3 py-1 rounded-full text-xs font-medium bg-black/50 border border-white/15 text-violet-200 backdrop-blur-md">Brending</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">Nova Pay</h3>
+                <span class="text-slate-400 group-hover:text-white group-hover:translate-x-1 transition-all">→</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-300">Fintex startapi uchun to‘liq brend ekotizimi, mobil ilova UI/UX dizayni va vizual tizim.</p>
+            </div>
+          </article>
+
+          <article data-category="3D Dizayn" onclick="openProjectDetail('lumina')" class="project-card glass-card rounded-3xl overflow-hidden cursor-pointer group">
+            <div class="relative h-60 sm:h-72 bg-slate-950 p-6 flex items-end overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=1200&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1200x800/0f101c/a855f7?text=Lumina+VR';" alt="Lumina VR" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/30 to-fuchsia-950/25"></div>
+              <span class="relative z-10 px-3 py-1 rounded-full text-xs font-medium bg-black/50 border border-white/15 text-fuchsia-200 backdrop-blur-md">3D Dizayn</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">Lumina VR</h3>
+                <span class="text-slate-400 group-hover:text-white group-hover:translate-x-1 transition-all">→</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-300">Virtual reallik ko‘zoynaklari uchun fotorealistik 3D muhit va interaktiv taqdimot.</p>
+            </div>
+          </article>
+
+          <article data-category="Veb-sayt" onclick="openProjectDetail('solis')" class="project-card glass-card rounded-3xl overflow-hidden cursor-pointer group">
+            <div class="relative h-60 sm:h-72 bg-slate-950 p-6 flex items-end overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1200x800/0f101c/38bdf8?text=Solis+AI';" alt="Solis AI" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/30 to-indigo-950/25"></div>
+              <span class="relative z-10 px-3 py-1 rounded-full text-xs font-medium bg-black/50 border border-white/15 text-cyan-200 backdrop-blur-md">Veb-sayt</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">Solis AI</h3>
+                <span class="text-slate-400 group-hover:text-white group-hover:translate-x-1 transition-all">→</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-300">Sun’iy intellekt tahlil platformasi uchun minimalistik, tezkor va aqlli veb-ilova.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) XIZMATLAR -->
+    <section id="xizmatlar" class="py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-violet-300 mb-2">Xizmatlar</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Biz nimalar yaratamiz?</h2>
+          <p class="mt-3 text-slate-300 text-sm sm:text-base">G‘oyadan tortib global ishga tushirishgacha — har bir bosqichda yuqori sifat va nafis dizayn.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center mb-6 text-cyan-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">Veb-ishlab chiqish</h3>
+            <p class="text-sm text-slate-300 leading-relaxed flex-1">Zamonaviy, tezkor va SEO-optimallashtirilgan veb-saytlar, SaaS platformalar hamda interaktiv veb-ilovalar.</p>
+            <div class="mt-6 pt-5 border-t border-white/10 text-xs text-cyan-300 font-medium">React • Next.js • WebGL</div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col">
+            <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center mb-6 text-violet-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 9l8-4.5M12 12v9M12 12L4 7.5"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">3D va Motion grafika</h3>
+            <p class="text-sm text-slate-300 leading-relaxed flex-1">Tomoshabinni hayratda qoldiruvchi 3D obyektlar, realistik muhitlar va silliq mikro-animatsiyalar.</p>
+            <div class="mt-6 pt-5 border-t border-white/10 text-xs text-violet-300 font-medium">Three.js • Blender • GSAP</div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center mb-6 text-indigo-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3 7h7l-5.5 4 2.5 7-7-4.5L5 20l2.5-7L2 9h7l3-7z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">Brending va UI/UX</h3>
+            <p class="text-sm text-slate-300 leading-relaxed flex-1">Eslab qoladigan logotiplar, dizayn tizimlari va foydalanuvchi uchun qulay interfeyslar yaratish.</p>
+            <div class="mt-6 pt-5 border-t border-white/10 text-xs text-indigo-300 font-medium">Figma • Dizayn Tizim • Identika</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) STUDIYA & LAB -->
+    <section id="studiya" class="py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-7 glass-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+              <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300 mb-2">Studiya</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">San’at va texnologiya uyg‘unligi</h2>
+              <p class="text-slate-300 leading-relaxed text-sm sm:text-base max-w-2xl">
+                Auralis — dizaynerlar, 3D rassomlar va dasturchilardan iborat ijodiy jamoa. Biz har bir loyihaga shablon sifatida emas, balki noyob raqamli asar sifatida yondashamiz.
+              </p>
+            </div>
+            <div class="mt-8 grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="font-display font-bold text-white mb-1">Global standart</p>
+                <p class="text-xs text-slate-400">Har bir piksel xalqaro mukofotlar darajasida ishlab chiqiladi.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="font-display font-bold text-white mb-1">Tezkor jarayon</p>
+                <p class="text-xs text-slate-400">Shaffof muloqot va belgilangan muddatda tayyor natija.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="lab" class="lg:col-span-5 glass-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-violet-600/25 blur-3xl pointer-events-none"></div>
+            <div>
+              <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-violet-300 mb-2">Auralis Lab</p>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-4">Tajriba maydonchasi</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Bu yerda biz sun’iy intellekt, WebGL shaderlar va kelajak interfeyslari ustida yangi tajribalar olib boramiz.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-400/40 transition-colors">
+                <span class="text-sm font-medium text-white">Aurora Shader v2.4</span>
+                <span class="text-[11px] px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-200">Faol</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-violet-400/40 transition-colors">
+                <span class="text-sm font-medium text-white">AI Interface Engine</span>
+                <span class="text-[11px] px-2.5 py-1 rounded-full bg-violet-500/20 text-violet-200">Beta</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-indigo-400/40 transition-colors">
+                <span class="text-sm font-medium text-white">Spatial Audio Web</span>
+                <span class="text-[11px] px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-200">Tez kunda</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) STUDIYA SHOWREEL (12:00 OVOZLI TAQDIMOT) -->
+    <section id="showreel" class="py-12 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+          <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none"></div>
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-xs font-medium text-cyan-200 mb-3">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                12:00 To‘liq Ovozli Video Taqdimot • 6 ta Bob
+              </div>
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">Ishlarimiz haqida batafsil hikoya</h2>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-300">O‘zbekcha diktor ovozi, subtitrlar, fon musiqasi va interaktiv skript bilan tanishing.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="openReelModal()" class="px-5 py-2.5 rounded-full glass-card border border-violet-400/35 text-xs sm:text-sm font-medium text-violet-200 hover:text-white hover:bg-violet-500/20 inline-flex items-center gap-2 cursor-pointer">
+                ⛶ Modal rejimida ochish
+              </button>
+            </div>
+          </div>
+          <div id="inlinePlayerMount"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8) FOOTER -->
+  <footer id="aloqa" class="pt-12 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-3xl p-8 sm:p-10 mb-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Keyingi katta loyihangizni boshlaymizmi?</h2>
+          <p class="mt-2 text-sm text-slate-300">Bizga yozing — 24 soat ichida siz bilan bog‘lanamiz.</p>
+        </div>
+        <button onclick="openProjectModal()" class="btn-glow px-7 py-3.5 rounded-full text-sm font-semibold text-white whitespace-nowrap cursor-pointer">
+          Loyihani boshlash →
+        </button>
+      </div>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+        <p>© 2026 Auralis Raqamli Studiya. Barcha huquqlar himoyalangan.</p>
+        <div class="flex items-center gap-6">
+          <a href="mailto:salom@auralis.uz" class="hover:text-cyan-300 transition-colors">salom@auralis.uz</a>
+          <a href="#" class="hover:text-white transition-colors">Telegram</a>
+          <a href="#" class="hover:text-white transition-colors">Instagram</a>
+          <a href="#" class="hover:text-white transition-colors">Behance</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: LOYIHANI BOSHLASH -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="modal-panel glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 relative">
+      <button onclick="closeModal('projectModal')" aria-label="Yopish" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 cursor-pointer">✕</button>
+      <h3 class="font-display text-2xl font-bold text-white mb-1">Loyihani boshlash</h3>
+      <p class="text-sm text-slate-400 mb-6">Qisqacha ma’lumot qoldiring, jamoamiz siz bilan bog‘lanadi.</p>
+      <form id="inquiryForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Ismingiz</label>
+          <input type="text" required placeholder="Masalan: Azizbek" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Email yoki Telegram</label>
+          <input type="text" required placeholder="@username yoki email@misol.uz" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Xizmat turi</label>
+          <select class="w-full px-4 py-3 rounded-xl bg-[#0e0f1c] border border-white/10 text-white focus:outline-none focus:border-cyan-400">
+            <option>Veb-ishlab chiqish</option>
+            <option>3D va Motion grafika</option>
+            <option>Brending va UI/UX</option>
+            <option>To‘liq raqamli ekotizim</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Loyiha haqida qisqacha</label>
+          <textarea rows="3" placeholder="G‘oyangiz yoki talablaringiz..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+        </div>
+        <button type="submit" class="btn-glow w-full py-3.5 rounded-full text-sm font-semibold text-white cursor-pointer">Ariza yuborish →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: VIDEO TAQDIMOT (12:00) -->
+  <div id="reelModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
+    <div class="modal-panel glass-card w-full max-w-6xl rounded-3xl p-4 sm:p-6 relative max-h-[94vh] overflow-y-auto">
+      <button onclick="closeModal('reelModal')" aria-label="Yopish" class="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-black/70 hover:bg-white/20 flex items-center justify-center text-white backdrop-blur-md cursor-pointer">✕</button>
+      <div class="mb-4 pr-12">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Auralis Raqamli Studiya • 12:00 Video Taqdimot</span>
+        <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Ishlarimiz haqida to‘liq hikoya</h3>
+      </div>
+      <div id="modalPlayerMount"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: LOYIHA TAFSILOTI -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="modal-panel glass-card w-full max-w-xl rounded-3xl overflow-hidden relative">
+      <button onclick="closeModal('detailModal')" aria-label="Yopish" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/50 hover:bg-white/20 flex items-center justify-center text-white backdrop-blur-md cursor-pointer">✕</button>
+      <div class="relative h-48 sm:h-56 w-full bg-slate-950 overflow-hidden">
+        <img id="detailImage" src="" alt="" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/1200x600/0f101c/06b6d4?text=Auralis';" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0f101c] via-[#0f101c]/20 to-transparent"></div>
+        <span id="detailCategory" class="absolute bottom-4 left-6 inline-block px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/20 text-cyan-200 border border-cyan-400/35 backdrop-blur-md"></span>
+      </div>
+      <div class="p-6 sm:p-8 pt-4 sm:pt-5">
+        <h3 id="detailTitle" class="font-display text-2xl sm:text-3xl font-bold text-white mb-3"></h3>
+        <p id="detailDesc" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6"></p>
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <p class="text-[11px] uppercase tracking-wider text-slate-400">Natija</p>
+            <p id="detailResult" class="font-display font-bold text-white mt-1"></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <p class="text-[11px] uppercase tracking-wider text-slate-400">Yil</p>
+            <p id="detailYear" class="font-display font-bold text-white mt-1"></p>
+          </div>
+        </div>
+        <button onclick="closeModal('detailModal'); openProjectModal();" class="btn-glow w-full py-3 rounded-full text-sm font-semibold text-white cursor-pointer">
+          Shunga o‘xshash loyiha buyurtma qilish →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirishnoma -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden glass-card border border-cyan-400/40 rounded-2xl px-5 py-3.5 text-sm text-white shadow-2xl">
+    Arizangiz qabul qilindi! Tez orada bog‘lanamiz.
+  </div>
+
+  <!-- Alohida JavaScript fayli -->
+  <script src="script.js"></script>
+</body>
+</html>

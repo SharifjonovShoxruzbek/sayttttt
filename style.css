@@ -1,0 +1,158 @@
+/* Asosiy fon va tipografiya */
+body {
+background-color: #06060b;
+color: #f8fafc;
+font-family: 'Inter', sans-serif;
+overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Animatsiyali Aurora Mesh fon */
+.aurora-bg {
+position: fixed;
+inset: 0;
+z-index: -2;
+overflow: hidden;
+pointer-events: none;
+}
+
+.aurora-orb {
+position: absolute;
+border-radius: 9999px;
+filter: blur(110px);
+opacity: 0.35;
+animation: floatOrb 18s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+width: 55vw;
+height: 55vw;
+max-width: 720px;
+max-height: 720px;
+background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+top: -15%;
+left: -10%;
+}
+
+.orb-2 {
+width: 50vw;
+height: 50vw;
+max-width: 650px;
+max-height: 650px;
+background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+top: 10%;
+right: -12%;
+animation-duration: 22s;
+animation-delay: -5s;
+}
+
+.orb-3 {
+width: 45vw;
+height: 45vw;
+max-width: 600px;
+max-height: 600px;
+background: radial-gradient(circle, #312e81 0%, transparent 70%);
+bottom: -15%;
+left: 25%;
+animation-duration: 25s;
+animation-delay: -9s;
+}
+
+@keyframes floatOrb {
+0% { transform: translate(0, 0) scale(1); }
+50% { transform: translate(40px, -30px) scale(1.08); }
+100% { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+/* Nozik to'r (Grid) qatlami */
+.grid-overlay {
+position: fixed;
+inset: 0;
+z-index: -1;
+pointer-events: none;
+background-image:
+linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+background-size: 64px 64px;
+mask-image: radial-gradient(circle at 50% 30%, black 20%, transparent 80%);
+-webkit-mask-image: radial-gradient(circle at 50% 30%, black 20%, transparent 80%);
+}
+
+/* Glassmorphism kartochka */
+.glass-card {
+background: rgba(15, 16, 28, 0.55);
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+border: 1px solid rgba(255, 255, 255, 0.08);
+transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+border-color 0.35s ease,
+box-shadow 0.35s ease;
+}
+
+.glass-card:hover {
+border-color: rgba(124, 58, 237, 0.45);
+box-shadow: 0 20px 50px -15px rgba(124, 58, 237, 0.25),
+0 0 20px -5px rgba(6, 182, 212, 0.15);
+}
+
+/* Gradient matn */
+.gradient-text {
+background: linear-gradient(120deg, #06b6d4 0%, #818cf8 45%, #c084fc 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+/* Asosiy yorqin tugma */
+.btn-glow {
+background: linear-gradient(135deg, #06b6d4 0%, #7c3aed 100%);
+box-shadow: 0 0 24px rgba(124, 58, 237, 0.45);
+transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-glow:hover {
+transform: translateY(-2px);
+box-shadow: 0 0 36px rgba(6, 182, 212, 0.55), 0 0 18px rgba(124, 58, 237, 0.6);
+filter: brightness(1.08);
+}
+
+/* Suzuvchi kartochkalar animatsiyasi */
+.float-slow {
+animation: floatY 6s ease-in-out infinite;
+}
+
+.float-delay {
+animation: floatY 7s ease-in-out infinite;
+animation-delay: -3s;
+}
+
+@keyframes floatY {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-12px); }
+}
+
+/* Modal animatsiyasi */
+.modal-backdrop {
+background: rgba(4, 4, 10, 0.78);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+}
+
+.modal-panel {
+animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalIn {
+from { opacity: 0; transform: translateY(18px) scale(0.97); }
+to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Filter tugmasi aktiv holati */
+.filter-btn.active {
+background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(124, 58, 237, 0.32));
+border-color: rgba(6, 182, 212, 0.6);
+color: #ffffff;
+}
